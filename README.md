@@ -1,31 +1,34 @@
-# Blockchain Project - Implementing Transactions
+# ChainVault
 
-## Overview
-This project implements a blockchain in Java, focusing on transaction mechanisms as detailed in the tutorial "Creating Your First Blockchain with Java - Part 2: Transactions" by Programmer's Blockchain. The project covers key aspects such as transaction inputs and outputs, verification, and digital signatures, ensuring a secure and functional blockchain.
+**Blockchain Wallet & Transactions (Java)**
 
-## Key Features
-- **Transaction Inputs and Outputs**: Facilitates value transfers within the blockchain by creating unique transaction IDs and linking them to previous transactions.
-- **Transaction Verification**: Ensures the integrity and security of the blockchain by verifying that all transaction inputs are unspent and match the required outputs, preventing double-spending and fraud.
-- **Digital Signatures**: Adds a layer of security by using cryptographic techniques to sign transactions, ensuring that only the rightful owner can initiate a transfer.
+A blockchain built from scratch in Java with wallets, digitally signed transactions and double-spend protection.
 
-## Implementation Details
-1. **Transaction Inputs and Outputs**:
-   - Implemented unique transaction IDs.
-   - Linked transactions to previous ones for continuity and traceability.
+## Business problem
+Moving value between people usually depends on a trusted middleman (a bank or payment processor), which adds fees, delays and a single point of failure. Blockchains replace that trust with cryptography, but only if every transaction is verifiable and can't be spent twice.
 
-2. **Transaction Verification**:
-   - Verified that transaction inputs have not been previously spent.
-   - Ensured transaction inputs match the required outputs.
+## The problem
+Implement the core of a cryptocurrency ledger:
+- wallets that can send and receive value,
+- transactions that only the rightful owner can authorize,
+- verification that rejects tampered or double-spent transactions,
+- an append-only chain of blocks that can't be changed without detection.
 
-3. **Digital Signatures**:
-   - Used cryptographic techniques to sign transactions.
-   - Ensured transactions could only be initiated by the rightful owner.
+## The solution
+- **Wallets** (`Wallet.java`) generate public and private key pairs.
+- **Transactions** (`Transactions.java`) use a UTXO model: inputs reference earlier unspent outputs, and each transaction gets a unique hash ID.
+- **Digital signatures:** each transaction is signed with the sender's private key and checked with their public key.
+- **Verification:** inputs must be unspent and must cover the outputs, which prevents double spending.
+- **Blocks** (`Block.java`) chain by hash with proof-of-work mining, so any change to history breaks the chain. `StringUtil.java` holds the hashing and signing helpers.
 
-## Technologies Used
-- **Programming Language**: Java
-- **Cryptographic Libraries**: Java's built-in security libraries
+Based on the "Creating Your First Blockchain with Java" tutorial series by Programmer's Blockchain.
 
-## How to Run the Project
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/yourusername/blockchain-project.git
+## Impact
+- Shows how value can move securely without a central authority.
+- The same building blocks (signatures, UTXO checks, hash-linked blocks) underpin real cryptocurrencies and audit-trail systems in supply chain and finance.
+
+## Tech stack
+Java, Java security (ECDSA, SHA-256), Bouncy Castle, GSON
+
+## How to run
+Open the project in IntelliJ IDEA (the `.iml` file is included), add the [Bouncy Castle](https://www.bouncycastle.org/) and [GSON](https://github.com/google/gson) jars as libraries, and run `src/Main.java`.
