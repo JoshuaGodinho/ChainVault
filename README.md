@@ -1,4 +1,4 @@
-# ChainVault: Blockchain Wallet # Blockchain Wallet & Transactions (Java) Transactions (Java)
+# ChainVault: Blockchain Wallet & Transactions (Java)
 
 A blockchain built from scratch in Java with wallets, digitally signed transactions and double-spend protection.
 
